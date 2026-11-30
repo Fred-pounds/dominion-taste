@@ -48,13 +48,8 @@ if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
   updateJump();
 }).observe(get('basket'));
 const updateItem = menu.map((item,i)=>{
-  if (menu[i-1]?.group !== item.group) {
-    const heading = element('h2', item.group, 'group');
-    heading.id = item.group.toLowerCase();
-    get('menu-items').append(heading);
-  }
-  const row = element('article','','item'), info = element('div',''), step = element('div','','step');
-  info.append(element('h3',item.name),element('p',item.detail),element('strong',price(item.price)));
+  const row = element('article','','item'), info = element('div','','dish-info'), step = element('div','','step');
+  info.append(element('h3',item.name),element('p',item.detail));
   const add = element('button','Add +'), minus = element('button','−'), qty = element('span','0');
   minus.hidden = qty.hidden = true;
   add.setAttribute('aria-label','Add '+item.name);
@@ -80,10 +75,22 @@ const updateItem = menu.map((item,i)=>{
   photo.loading = 'lazy';
   photo.decoding = 'async';
   tile.append(photo);
-  row.append(tile,info,step);
-  get('menu-items').append(row);
+  const actions = element('div', '', 'dish-actions');
+  actions.append(element('strong', price(item.price)), step);
+  row.dataset.group = item.group;
+  row.append(tile, info, actions);
+  get('dish-grid').append(row);
   return change;
 });
+const filters = document.querySelectorAll('.filters button');
+for (const filter of filters) {
+  filter.onclick = () => {
+    for (const other of filters) other.setAttribute('aria-pressed', String(other === filter));
+    for (const card of get('dish-grid').children) {
+      card.hidden = filter.dataset.group !== 'All' && card.dataset.group !== filter.dataset.group;
+    }
+  };
+}
 const pairing = ['Chibom (egg sandwich)', 'Pineapple ginger juice'].map(name => menu.findIndex(item => item.name === name));
 if (pairing.every(index => index >= 0)) {
   get('pair-description').textContent = pairing.map(index => menu[index].name).join(' + ');

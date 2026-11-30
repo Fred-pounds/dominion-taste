@@ -13,7 +13,7 @@
   <header class="masthead">
     <div class="wrap bar">
       <div class="wordmark"><img class="brandmark" src="dominion-mark.svg" width="46" height="46" alt=""><span>Dominion <em>Taste</em></span></div>
-      <nav class="top-links" aria-label="Main navigation"><a href="#menu">Our menu</a><a href="#basket">Order breakfast</a></nav>
+      <nav class="top-links" aria-label="Main navigation"><a href="#menu">Our menu</a><a href="#pair-title">Breakfast pairing</a></nav>
       <a class="bag" href="#basket">Your order <span id="bag-count">0</span></a>
     </div>
   </header>
@@ -28,19 +28,25 @@
       <img class="hero-photo" src="breakfast-table.jpg" alt="" fetchpriority="high" width="1100" height="760">
     </section>
     <section class="wrap favourites" id="menu" aria-labelledby="menu-heading">
-      <p class="origin">Our menu</p>
-      <h2 id="menu-heading">Today’s favourites</h2>
+      <div><p class="origin">Our menu</p><h2 id="menu-heading">Today’s favourites</h2></div>
+      <p class="sample">Sample menu and prices. The kitchen confirms availability and delivery on WhatsApp.</p>
     </section>
     <div class="wrap layout">
       <section id="menu-items" aria-label="Menu items">
+
+        <div class="filters" role="group" aria-label="Filter menu">
+          <button type="button" data-group="All" aria-pressed="true">All items</button>
+          <button type="button" data-group="Breakfast" aria-pressed="false">Breakfast</button>
+          <button type="button" data-group="Drinks" aria-pressed="false">Drinks</button>
+        </div>
+        <div id="dish-grid" class="dish-grid"></div>
+      </section>
+      <div class="order-area">
         <section class="pairing" aria-labelledby="pair-title">
           <div class="pair-art" aria-hidden="true"><img src="chibom.jpg" alt="" width="80" height="80"></div>
           <div><h2 id="pair-title">Breakfast pairing</h2><p id="pair-description"></p></div>
           <button type="button" id="add-pair"></button>
         </section>
-        <nav aria-label="Menu categories"><a href="#breakfast">Breakfast</a><a href="#drinks">Drinks</a></nav>
-        <p class="sample">Sample menu and prices. Confirm availability with the kitchen.</p>
-      </section>
       <aside id="basket" aria-labelledby="order-title">
         <h2 id="order-title">Your order</h2>
         <div id="empty"><span class="plate" aria-hidden="true"></span><p>Choose an item from the menu to start your order.</p></div>
@@ -62,6 +68,7 @@
           </section>
         </section>
       </aside>
+      </div>
     </div>
   </main>
   <a class="jump" id="jump" href="#basket" hidden>View order</a>
