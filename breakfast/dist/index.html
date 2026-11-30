@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173e32">
+  <title>Breakfast menu · Dominion Taste</title>
+  <link rel="stylesheet" href="menu.css">
+  <script defer src="menu.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap bar">
+      <div class="wordmark"><span class="brandmark" aria-hidden="true">✳</span> Dominion Taste</div>
+      <a class="bag" href="#basket">Your order <span id="bag-count">0</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">Breakfast<br><em>menu.</em></h1>
+        <p>Choose your breakfast and drinks. We’ll confirm your delivery on WhatsApp.</p>
+        <a class="browse" href="#breakfast">Browse menu</a>
+      </div>
+      <img class="hero-photo" src="breakfast-table.jpg" alt="" fetchpriority="high" width="1100" height="760">
+    </section>
+    <div class="layout">
+      <section id="menu" aria-label="Menu items">
+        <nav aria-label="Menu categories"><a href="#breakfast">Breakfast</a><a href="#drinks">Drinks</a></nav>
+        <p class="sample">Sample menu and prices. Confirm availability with the kitchen.</p>
+      </section>
+      <aside id="basket" aria-labelledby="order-title">
+        <h2 id="order-title">Your order</h2>
+        <div id="empty"><span class="plate" aria-hidden="true"></span><p>Choose an item from the menu to start your order.</p></div>
+        <section id="details" hidden>
+          <ul id="lines"></ul>
+          <p class="subtotal"><strong>Food subtotal</strong><strong id="total"></strong></p>
+          <p class="note">The kitchen will confirm the delivery fee and arrival time in chat.</p>
+          <form id="checkout">
+            <label for="customer">Your name</label>
+            <input id="customer" required maxlength="80" autocomplete="given-name">
+            <label for="location">Delivery location or landmark</label>
+            <input id="location" required maxlength="240" autocomplete="street-address">
+            <button class="primary">Review request</button>
+          </form>
+          <section id="result" hidden>
+            <h3>Order request</h3><p id="message"></p>
+            <a class="primary" id="send" hidden>Send via WhatsApp</a>
+            <p id="demo" hidden>Preview only. Orders open when the kitchen connects its WhatsApp number.</p>
+          </section>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <a class="jump" id="jump" href="#basket" hidden>View order</a>
+</body>
+</html>
