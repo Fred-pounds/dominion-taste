@@ -1,10 +1,11 @@
 const kitchenNumber = '233547679037';
 const menu = [
  {image:'porridge.png',group:'Breakfast',name:'Hausa koko & koose',detail:'Millet porridge with two bean fritters.',price:18},
- {image:'sandwich.png',group:'Breakfast',name:'Egg & bread',detail:'A two-egg omelette in a toasted roll.',price:22},
- {image:'banana.png',group:'Breakfast',name:'Banana oats',detail:'Creamy oats with sliced banana.',price:20},
+ {image:'sandwich.png',group:'Breakfast',name:'Chibom (egg sandwich)',detail:'Pepper and onion omelette tucked into a toasted bread roll.',price:22},
+ {image:'porridge.png',group:'Breakfast',name:'Tom brown',detail:'Roasted maize porridge with milk.',price:20},
+ {image:'porridge.png',group:'Breakfast',name:'Waakye & egg',detail:'Rice and beans with boiled egg, gari and shito.',price:28},
  {image:'pineapple.png',group:'Drinks',name:'Pineapple ginger juice',detail:'One chilled bottle, 300 ml.',price:10},
- {image:'cocoa.png',group:'Drinks',name:'Hot cocoa',detail:'A warm cup of milky cocoa.',price:8}
+ {image:'sobolo.png',group:'Drinks',name:'Sobolo',detail:'Chilled hibiscus drink with ginger and cloves.',price:8}
 ];
 const get = id => document.getElementById(id);
 const price = value => 'GH₵ '+value.toLocaleString('en-GH',{maximumFractionDigits:2});
@@ -50,7 +51,7 @@ const updateItem = menu.map((item,i)=>{
   if (menu[i-1]?.group !== item.group) {
     const heading = element('h2', item.group, 'group');
     heading.id = item.group.toLowerCase();
-    get('menu').append(heading);
+    get('menu-items').append(heading);
   }
   const row = element('article','','item'), info = element('div',''), step = element('div','','step');
   info.append(element('h3',item.name),element('p',item.detail),element('strong',price(item.price)));
@@ -76,10 +77,10 @@ const updateItem = menu.map((item,i)=>{
   illustration.alt = '';
   tile.append(illustration);
   row.append(tile,info,step);
-  get('menu').append(row);
+  get('menu-items').append(row);
   return change;
 });
-const pairing = ['Egg & bread', 'Pineapple ginger juice'].map(name => menu.findIndex(item => item.name === name));
+const pairing = ['Chibom (egg sandwich)', 'Pineapple ginger juice'].map(name => menu.findIndex(item => item.name === name));
 if (pairing.every(index => index >= 0)) {
   get('pair-description').textContent = pairing.map(index => menu[index].name).join(' + ');
   const label = 'Add both · '+price(pairing.reduce((sum,index) => sum + menu[index].price, 0));

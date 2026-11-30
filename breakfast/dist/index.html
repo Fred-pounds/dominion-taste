@@ -12,20 +12,26 @@
   <header class="masthead">
     <div class="wrap bar">
       <div class="wordmark"><span class="brandmark" aria-hidden="true">✳</span> Dominion Taste</div>
+      <nav class="top-links" aria-label="Main navigation"><a href="#menu">Our menu</a><a href="#basket">Order breakfast</a></nav>
       <a class="bag" href="#basket">Your order <span id="bag-count">0</span></a>
     </div>
   </header>
-  <main class="wrap">
+  <main>
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
-        <h1 id="title">Build your<br><em>breakfast.</em></h1>
-        <p>Pick a bowl, a breakfast roll or something to sip. The kitchen will confirm your delivery on WhatsApp.</p>
-        <a class="browse" href="#breakfast">Browse menu</a>
+        <p class="origin">Ghanaian breakfast</p>
+        <h1 id="title">Mornings,<br><em>made better.</em></h1>
+        <p>Start with Hausa koko and koose, a warm egg sandwich, or a bowl of waakye. Choose your favourites and order on WhatsApp.</p>
+        <a class="browse" href="#menu">Explore the menu</a>
       </div>
       <img class="hero-photo" src="breakfast-table.jpg" alt="" fetchpriority="high" width="1100" height="760">
     </section>
-    <div class="layout">
-      <section id="menu" aria-label="Menu items">
+    <section class="wrap favourites" id="menu" aria-labelledby="menu-heading">
+      <p class="origin">Our menu</p>
+      <h2 id="menu-heading">Today’s favourites</h2>
+    </section>
+    <div class="wrap layout">
+      <section id="menu-items" aria-label="Menu items">
         <section class="pairing" aria-labelledby="pair-title">
           <div class="pair-art" aria-hidden="true"><img src="sandwich.png" alt=""><img src="pineapple.png" alt=""></div>
           <div><h2 id="pair-title">Breakfast pairing</h2><p id="pair-description"></p></div>
@@ -56,7 +62,7 @@
         </section>
       </aside>
     </div>
-    <footer>Food illustrations by <a href="https://github.com/twitter/twemoji">Twemoji</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+    <footer class="wrap">Food illustrations by <a href="https://github.com/twitter/twemoji">Twemoji</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
   </main>
   <a class="jump" id="jump" href="#basket" hidden>View order</a>
 </body>
