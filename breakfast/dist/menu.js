@@ -1,11 +1,11 @@
 const kitchenNumber = '233547679037';
 const menu = [
- {image:'porridge.png',group:'Breakfast',name:'Hausa koko & koose',detail:'Millet porridge with two bean fritters.',price:18},
- {image:'sandwich.png',group:'Breakfast',name:'Chibom (egg sandwich)',detail:'Pepper and onion omelette tucked into a toasted bread roll.',price:22},
- {image:'porridge.png',group:'Breakfast',name:'Tom brown',detail:'Roasted maize porridge with milk.',price:20},
- {image:'porridge.png',group:'Breakfast',name:'Waakye & egg',detail:'Rice and beans with boiled egg, gari and shito.',price:28},
- {image:'pineapple.png',group:'Drinks',name:'Pineapple ginger juice',detail:'One chilled bottle, 300 ml.',price:10},
- {image:'sobolo.png',group:'Drinks',name:'Sobolo',detail:'Chilled hibiscus drink with ginger and cloves.',price:8}
+ {image:'koko.jpg',group:'Breakfast',name:'Hausa koko & koose',detail:'Millet porridge with two bean fritters.',price:18},
+ {image:'chibom.jpg',group:'Breakfast',name:'Chibom (egg sandwich)',detail:'Pepper and onion omelette tucked into a toasted bread roll.',price:22},
+ {image:'tom-brown.jpg',group:'Breakfast',name:'Tom brown',detail:'Roasted maize porridge with milk.',price:20},
+ {image:'waakye.jpg',group:'Breakfast',name:'Waakye & egg',detail:'Rice and beans with boiled egg, gari and shito.',price:28},
+ {image:'pineapple-ginger.jpg',group:'Drinks',name:'Pineapple ginger juice',detail:'One chilled bottle, 300 ml.',price:10},
+ {image:'sobolo.jpg',group:'Drinks',name:'Sobolo',detail:'Chilled hibiscus drink with ginger and cloves.',price:8}
 ];
 const get = id => document.getElementById(id);
 const price = value => 'GH₵ '+value.toLocaleString('en-GH',{maximumFractionDigits:2});
@@ -72,10 +72,14 @@ const updateItem = menu.map((item,i)=>{
   minus.onclick = ()=>change(-1);
   step.append(minus,qty,add);
   const tile = element('div', '', 'food-tile');
-  const illustration = element('img', '');
-  illustration.src = item.image;
-  illustration.alt = '';
-  tile.append(illustration);
+  const photo = element('img', '');
+  photo.src = item.image;
+  photo.alt = '';
+  photo.width = 256;
+  photo.height = 256;
+  photo.loading = 'lazy';
+  photo.decoding = 'async';
+  tile.append(photo);
   row.append(tile,info,step);
   get('menu-items').append(row);
   return change;
