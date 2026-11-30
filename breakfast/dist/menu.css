@@ -102,3 +102,21 @@ input { width: 100%; border: 1px solid #8495b0; border-radius: 8px; padding: 10p
   .step { flex-wrap: wrap; gap: 3px; } .step button { padding-inline: 10px; }
 }
 @media (max-width: 340px) { .dish-grid { grid-template-columns: 1fr; } }
+
+#lines li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px 12px;
+  padding-block: 10px;
+}
+#lines li + li { border-top: 1px solid var(--line); }
+.cart-controls { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+.cart-controls button {
+  min-width: 44px; min-height: 44px; border: 1px solid #cdd9ee;
+  border-radius: 99px; background: #edf2ff; color: var(--blue);
+}
+.cart-controls .remove-item {
+  margin-left: auto; padding-inline: 8px; background: transparent; border: 0;
+  text-decoration: underline; text-underline-offset: 3px;
+}

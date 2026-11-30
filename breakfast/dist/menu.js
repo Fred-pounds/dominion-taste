@@ -36,7 +36,25 @@ function renderCart(){
     if (!quantities[i]) return;
     const cost = quantities[i]*item.price;
     const line = element('li','');
-    line.append(element('span',quantities[i]+' × '+item.name),element('span',price(cost)));
+    const controls = element('div', '', 'cart-controls');
+    const minus = element('button', '−');
+    const plus = element('button', '+');
+    const remove = element('button', 'Remove', 'remove-item');
+    function bind(button, label, delta, action) {
+      button.type = 'button';
+      button.id = 'cart-'+i+'-'+action;
+      button.setAttribute('aria-label', label+' '+item.name);
+      button.onclick = () => {
+        updateItem[i](delta);
+        const target = get(button.id) || get('lines').querySelector('button') || get('order-title');
+        target.focus({preventScroll:true});
+      };
+    }
+    bind(minus, 'Decrease quantity of', -1, 'minus');
+    bind(plus, 'Increase quantity of', 1, 'plus');
+    bind(remove, 'Remove all of', -quantities[i], 'remove');
+    controls.append(minus, element('span', String(quantities[i])), plus, remove);
+    line.append(element('strong',item.name),element('span',price(cost)),controls);
     get('lines').append(line);
     total += cost;
   });
@@ -60,7 +78,7 @@ const updateItem = menu.map((item,i)=>{
     qty.textContent = quantities[i];
     add.textContent = quantities[i] ? '+' : 'Add +';
     minus.hidden = qty.hidden = !quantities[i];
-    if (!quantities[i]) add.focus();
+    if (!quantities[i] && document.activeElement === minus) add.focus();
     renderCart();
   }
   add.onclick = ()=>change(1);
