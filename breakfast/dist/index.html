@@ -18,14 +18,19 @@
   <main class="wrap">
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
-        <h1 id="title">Breakfast<br><em>menu.</em></h1>
-        <p>Choose your breakfast and drinks. We’ll confirm your delivery on WhatsApp.</p>
+        <h1 id="title">Build your<br><em>breakfast.</em></h1>
+        <p>Pick a bowl, a breakfast roll or something to sip. The kitchen will confirm your delivery on WhatsApp.</p>
         <a class="browse" href="#breakfast">Browse menu</a>
       </div>
       <img class="hero-photo" src="breakfast-table.jpg" alt="" fetchpriority="high" width="1100" height="760">
     </section>
     <div class="layout">
       <section id="menu" aria-label="Menu items">
+        <section class="pairing" aria-labelledby="pair-title">
+          <div class="pair-art" aria-hidden="true"><img src="sandwich.png" alt=""><img src="pineapple.png" alt=""></div>
+          <div><h2 id="pair-title">Breakfast pairing</h2><p id="pair-description"></p></div>
+          <button type="button" id="add-pair"></button>
+        </section>
         <nav aria-label="Menu categories"><a href="#breakfast">Breakfast</a><a href="#drinks">Drinks</a></nav>
         <p class="sample">Sample menu and prices. Confirm availability with the kitchen.</p>
       </section>
@@ -51,6 +56,7 @@
         </section>
       </aside>
     </div>
+    <footer>Food illustrations by <a href="https://github.com/twitter/twemoji">Twemoji</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
   </main>
   <a class="jump" id="jump" href="#basket" hidden>View order</a>
 </body>

@@ -5,7 +5,7 @@
   --paper: #faf9f4;
   --muted: #566259;
   --line: #d7dcd1;
-  --lime: #ddeb9d;
+  --lime: #ffd478;
   font: 100%/1.5 "DM Sans", "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -22,7 +22,10 @@ a { color: inherit; }
 .bag { gap: 9px; min-height: 44px; }
 .bag span { display: grid; place-items: center; min-width: 25px; height: 25px; padding: 0 4px; border-radius: 100px; background: var(--pine); color: white; font-size: .85rem; }
 .hero { margin-top: 26px; background: var(--pine); color: #fffdf2; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
-.hero-copy { padding: clamp(28px,4.4vw,60px); }
+.hero-copy { position: relative; isolation: isolate; overflow: hidden; padding: clamp(28px,4.4vw,60px); }
+.hero-copy::before { content: ""; position: absolute; z-index: -1; width: 210px; aspect-ratio: 1; right: -136px; bottom: -120px; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 10px, #63967b 11px 12px); }
+.hero { border-bottom: 7px solid var(--lime); }
+.browse:hover { background: #ffdf98; }
 h1, h2, h3, p { margin: 0; }
 h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; }
 h1 { font-size: clamp(48px,7.2vw,96px); line-height: .92; letter-spacing: -.06em; }
@@ -37,7 +40,7 @@ nav a { border: 1px solid #aebbae; padding: 9px 18px; border-radius: 100px; min-
 .sample, .note { font-size: .9rem; }
 .sample { margin-top: 12px; }
 .group { font-size: clamp(31px,4vw,42px); letter-spacing: -.05em; line-height: 1.1; margin: 32px 0 10px; scroll-margin-top: 14px; }
-.item { border-top: 1px solid var(--line); padding: 20px 0; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 14px; align-items: center; }
+.item { border-top: 1px solid var(--line); padding: 20px 0; display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 14px; align-items: center; }
 h3 { font-size: 1.16rem; line-height: 1.3; letter-spacing: -.02em; }
 .item p { margin: 4px 0 7px; }
 .item strong, .subtotal, li { font-variant-numeric: tabular-nums; }
@@ -70,3 +73,46 @@ label { display: block; font-weight: 650; margin: 12px 0 4px; } input { width: 1
   .hero { grid-template-columns: 1.4fr 1fr; } .item { column-gap: 5px; } .step { gap: 2px; }
 }
 
+
+.pairing {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid #e9c783;
+  border-radius: 16px;
+  background: #fff1cd;
+  color: #472d18;
+}
+.pairing h2 { font-size: 1.55rem; font-weight: bold; letter-spacing: -.045em; }
+.pairing p { font-size: .95rem; }
+.pairing button { padding: 10px 15px; min-height: 44px; background: #70351e; color: #fff9e9; border: 0; border-radius: 24px; font-weight: 650; }
+.pairing button:hover { background: #592811; }
+.pair-art { display: flex; align-items: center; }
+.pair-art img { width: 40px; height: 40px; transform: rotate(-10deg); }
+.pair-art img + img { width: 30px; height: 30px; margin-left: -10px; transform: rotate(13deg) translateY(6px); }
+.food-tile { width: clamp(52px,6vw,78px); aspect-ratio: 1; border-radius: 16px; background: #f4e3cd; display: grid; place-items: center; }
+.food-tile img { width: 68%; height: auto; }
+.item:nth-of-type(3n + 2) .food-tile { background: #e1ebd9; }
+.item:nth-of-type(3n) .food-tile { background: #fbebbb; }
+.plate { background: radial-gradient(ellipse at 54% 48%, #edaa30 0 18%, #fff6d4 20% 39%, transparent 41%), #dde7d6; }
+footer { border-top: 1px solid var(--line); padding: 18px 0 32px; font-size: .82rem; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .food-tile img, .pairing button { transition: transform .18s ease-out; }
+  .pairing button:active { transform: scale(.96); }
+  @media (hover: hover) { .item:hover .food-tile img { transform: rotate(-7deg) scale(1.06); } }
+}
+@media (max-width: 900px) {
+  .pairing { grid-template-columns: auto 1fr; }
+  .pairing button { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 600px) {
+  .pairing { gap: 8px 14px; padding: 16px; }
+  .hero { grid-template-columns: 1.25fr 1fr; }
+  .item { grid-template-columns: 52px 1fr; gap: 6px 14px; }
+  .food-tile { align-self: start; grid-row: span 2; }
+  .step { grid-column: 2; justify-self: start; }
+  footer { padding-bottom: 80px; }
+}

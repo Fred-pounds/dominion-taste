@@ -1,10 +1,10 @@
 const kitchenNumber = '233547679037';
 const menu = [
- {group:'Breakfast',name:'Hausa koko & koose',detail:'Millet porridge with two bean fritters.',price:18},
- {group:'Breakfast',name:'Egg & bread',detail:'A two-egg omelette in a toasted roll.',price:22},
- {group:'Breakfast',name:'Banana oats',detail:'Creamy oats with sliced banana.',price:20},
- {group:'Drinks',name:'Pineapple ginger juice',detail:'One chilled bottle, 300 ml.',price:10},
- {group:'Drinks',name:'Hot cocoa',detail:'A warm cup of milky cocoa.',price:8}
+ {image:'porridge.png',group:'Breakfast',name:'Hausa koko & koose',detail:'Millet porridge with two bean fritters.',price:18},
+ {image:'sandwich.png',group:'Breakfast',name:'Egg & bread',detail:'A two-egg omelette in a toasted roll.',price:22},
+ {image:'banana.png',group:'Breakfast',name:'Banana oats',detail:'Creamy oats with sliced banana.',price:20},
+ {image:'pineapple.png',group:'Drinks',name:'Pineapple ginger juice',detail:'One chilled bottle, 300 ml.',price:10},
+ {image:'cocoa.png',group:'Drinks',name:'Hot cocoa',detail:'A warm cup of milky cocoa.',price:8}
 ];
 const get = id => document.getElementById(id);
 const price = value => 'GH₵ '+value.toLocaleString('en-GH',{maximumFractionDigits:2});
@@ -46,7 +46,7 @@ if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
   basketVisible = entry.isIntersecting;
   updateJump();
 }).observe(get('basket'));
-menu.forEach((item,i)=>{
+const updateItem = menu.map((item,i)=>{
   if (menu[i-1]?.group !== item.group) {
     const heading = element('h2', item.group, 'group');
     heading.id = item.group.toLowerCase();
@@ -70,9 +70,31 @@ menu.forEach((item,i)=>{
   add.onclick = ()=>change(1);
   minus.onclick = ()=>change(-1);
   step.append(minus,qty,add);
-  row.append(info,step);
+  const tile = element('div', '', 'food-tile');
+  const illustration = element('img', '');
+  illustration.src = item.image;
+  illustration.alt = '';
+  tile.append(illustration);
+  row.append(tile,info,step);
   get('menu').append(row);
+  return change;
 });
+const pairing = ['Egg & bread', 'Pineapple ginger juice'].map(name => menu.findIndex(item => item.name === name));
+if (pairing.every(index => index >= 0)) {
+  get('pair-description').textContent = pairing.map(index => menu[index].name).join(' + ');
+  const label = 'Add both · '+price(pairing.reduce((sum,index) => sum + menu[index].price, 0));
+  const button = get('add-pair');
+  button.textContent = label;
+  let resetLabel;
+  button.onclick = () => {
+    pairing.forEach(index => updateItem[index](1));
+    button.textContent = 'Pair added ✓';
+    clearTimeout(resetLabel);
+    resetLabel = setTimeout(() => {button.textContent = label;}, 1400);
+  };
+} else {
+  get('add-pair').closest('.pairing').hidden = true;
+}
 get('checkout').oninput = ()=>{get('result').hidden = true;};
 get('checkout').onsubmit = event=>{
   event.preventDefault();
